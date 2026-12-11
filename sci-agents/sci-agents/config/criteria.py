@@ -1,6 +1,3 @@
-"""11 tiêu chí lấy từ "Khung câu hỏi.txt" và nhãn hàng từ vghjb.tex.
-`sections`: phân mục (đã chuẩn hóa) mà Agent 2 đọc cho mỗi tiêu chí - chỉnh nếu cần."""
-
 CRITERIA = [
     dict(id="C01", label='Bối cảnh tổng quan (Từ khóa, kết quả nền, hạn chế trước đó)', sections=['introduction', 'related', 'abstract'],
          question='Bối cảnh nghiên cứu được tác giả tóm lược như thế nào? Các từ khóa chính, kết quả nền tảng và hạn chế của những công trình đi trước được trích dẫn trong phần Mở đầu là gì?',
