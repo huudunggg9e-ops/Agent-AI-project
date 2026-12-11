@@ -1,0 +1,40 @@
+"""11 tiêu chí lấy từ "Khung câu hỏi.txt" và nhãn hàng từ vghjb.tex.
+`sections`: phân mục (đã chuẩn hóa) mà Agent 2 đọc cho mỗi tiêu chí - chỉnh nếu cần."""
+
+CRITERIA = [
+    dict(id="C01", label='Bối cảnh tổng quan (Từ khóa, kết quả nền, hạn chế trước đó)', sections=['introduction', 'related', 'abstract'],
+         question='Bối cảnh nghiên cứu được tác giả tóm lược như thế nào? Các từ khóa chính, kết quả nền tảng và hạn chế của những công trình đi trước được trích dẫn trong phần Mở đầu là gì?',
+         cross_question='Bức tranh tổng quan của nhóm tài liệu này là gì? Các từ khóa giao thoa, các nhánh tiếp cận chính và xu hướng phát triển chung qua thời gian là gì?'),
+    dict(id="C02", label='Khoảng trống tri thức mà bài báo chỉ ra', sections=['introduction', 'related'],
+         question='Khoảng trống tri thức nào được bài báo chỉ ra? Đâu là điểm nghẽn hoặc vùng chưa được giải quyết mà nhóm tác giả dùng làm tiền đề cho nghiên cứu này?',
+         cross_question='Khoảng trống tri thức chung nào vẫn chưa được lấp đầy? Sau khi ghép nối toàn bộ các bài báo này, vấn đề nào vẫn bị bỏ ngỏ hoặc chưa có sự đồng thuận?'),
+    dict(id="C03", label='Tính cấp thiết và lý do thực hiện', sections=['introduction', 'abstract'],
+         question='Tính cấp thiết của bài báo nằm ở đâu? Tác giả lập luận lý do gì để chứng minh việc giải quyết khoảng trống này là quan trọng về mặt học thuật hoặc thực tiễn?',
+         cross_question='Tính cấp thiết chung của hướng nghiên cứu này biến đổi ra sao? Động lực nghiên cứu của lĩnh vực đang dịch chuyển từ giải quyết bài toán lý thuyết sang tối ưu hóa ứng dụng hay ngược lại?'),
+    dict(id="C04", label='Bài toán cốt lõi được giải quyết', sections=['introduction', 'abstract', 'method'],
+         question='Bài toán cốt lõi mà bài báo giải quyết là gì? Hiện tượng hoặc vấn đề thực tế được tác giả trừu tượng hóa thành bài toán kỹ thuật hay khoa học cụ thể nào?',
+         cross_question='Các bài toán con đang được phân chia như thế nào? Mỗi nhóm tác giả đang tập trung tháo gỡ khía cạnh hay nút thắt nào của bài toán lớn?'),
+    dict(id="C05", label='Câu hỏi nghiên cứu hoặc giả thuyết trọng tâm', sections=['introduction', 'abstract'],
+         question='Câu hỏi nghiên cứu hoặc giả thuyết trọng tâm là gì? Bài báo đặt ra những câu hỏi cụ thể hay giả thuyết nào cần được kiểm chứng?',
+         cross_question='Sự tiến hóa của các câu hỏi nghiên cứu qua từng công trình? Các bài báo đi sau đã kế thừa, mở rộng hoặc phản biện lại câu hỏi nghiên cứu của các bài đi trước ra sao?'),
+    dict(id="C06", label='Mục tiêu thực tế đạt được và độ tin cậy', sections=['conclusion', 'abstract', 'results'],
+         question='Mục tiêu thực tế bài báo đã đạt được là gì? Đối chiếu với phần Kết luận, tác giả đã hoàn thành những đích đến nào so với tuyên bố ban đầu?',
+         cross_question='Mức độ hoàn thành mục tiêu và độ tin cậy của các kết quả? Kết quả của các bài báo có nhất quán với nhau không, hay tồn tại sự mâu thuẫn về số liệu thực nghiệm?'),
+    dict(id="C07", label='Đối tượng nghiên cứu trung tâm', sections=['method', 'experiment', 'abstract'],
+         question='Đối tượng nghiên cứu trong bài là gì? Thực thể, mô hình, thuật toán, vật liệu hay tập dữ liệu trung tâm nào đang được khảo sát?',
+         cross_question='Sự khác biệt về đối tượng nghiên cứu giữa các bài là gì? Các công trình đang thử nghiệm trên cùng một đối tượng chuẩn hay phân tán trên nhiều hệ thống khác nhau?'),
+    dict(id="C08", label='Phạm vi, giả định và điều kiện biên', sections=['method', 'experiment', 'introduction'],
+         question='Phạm vi và điều kiện biên của nghiên cứu như thế nào? Các giả định, giới hạn không gian, thời gian, thông số đầu vào hoặc quy mô thử nghiệm được thiết lập ra sao?',
+         cross_question='Phạm vi áp dụng của từng nhóm nghiên cứu rộng hay hẹp? Điều kiện biên của bài báo nào sát với thực tế nhất và bài nào bị bó hẹp bởi các giả định lý tưởng hóa?'),
+    dict(id="C09", label='Phương pháp luận, mô hình và chỉ số đánh giá', sections=['method', 'experiment', 'results'],
+         question='Phương pháp luận và quy trình thực hiện gồm những gì? Tác giả dùng mô hình lý thuyết, thuật toán, thiết lập thực nghiệm hay bộ chỉ số đánh giá nào để chứng minh giả thuyết?',
+         cross_question='So sánh ưu và nhược điểm giữa các phương pháp luận? Phương pháp nào cho độ chính xác cao nhất, phương pháp nào tối ưu về chi phí tính toán hoặc nguồn lực?'),
+    dict(id="C10", label='Đóng góp mới thực sự và hạn chế còn tồn đọng', sections=['conclusion', 'results', 'introduction'],
+         question='Đóng góp mới thực sự và hạn chế còn tồn đọng là gì? Điểm đột phá đáng giá nhất của bài báo là gì, đồng thời phương pháp này gặp phải điểm yếu hay điều kiện thất bại nào có thể khai thác cho nghiên cứu tiếp theo?',
+         cross_question='Đâu là điểm giao thoa giữa tính mới của họ và cơ hội cho đề tài của bạn? Tổng hợp toàn bộ điểm yếu của các phương pháp hiện tại để xác định hướng đi khả thi nhất cho nghiên cứu mới?'),
+    dict(id="C11", label='Tài liệu tham khảo cốt lõi cần truy xuất', sections=['references'],
+         question='Những tài liệu tham khảo cốt lõi nào cần truy xuất tiếp? Đâu là các bài báo nền tảng, bộ dữ liệu chuẩn hoặc công trình đối chứng quan trọng nhất trong danh mục trích dẫn?',
+         cross_question='Mạng lưới tài liệu tham khảo kinh điển của lĩnh vực gồm những ai? Những bài báo khảo sát hoặc công trình gốc nào được lặp lại nhiều nhất ở tất cả các danh mục tài liệu?'),
+]
+
+assert len(CRITERIA) == 11

@@ -1,0 +1,12 @@
+Paper B title
+Abstract
+Short abstract.
+
+1. Introduction
+Intro text here.
+
+2. Methodology
+A CNN approach.
+
+5. Conclusion
+Done.

@@ -1,0 +1,6 @@
+pymupdf
+python-docx
+pydantic>=2
+mcp
+streamlit
+graphviz
